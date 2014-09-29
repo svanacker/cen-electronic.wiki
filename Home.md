@@ -1,1 +1,5 @@
-Welcome to the cen-electronic wiki!
+# Welcome to the cen-electronic wiki!
+
+# Common
+## IO
+* [Buffer / InputStream / OutputStream](common-io)
