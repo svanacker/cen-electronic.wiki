@@ -1,6 +1,7 @@
 = Buffer And InputStream / OutputStream Tutorial =
 
 == Introduction ==
+
 We will do an small Hello World sample with the example of Buffer, and the use of [[outputstream]] to add some chars and [[inputstream]] to read chars
 
 == Buffer.h ==
@@ -80,14 +81,7 @@ InputStream* inputStream =  getInputStream(&buffer)
 
 Detailled article : [[inputstream]]
 
-2 functions are specially important in inputStream :
-
-<pre>
-/**
-* Function which is able to get a character from the stream.
-*/
-char readChar (InputStream* inputStream);
-</pre>
+We can write this lines of code to read data from the buffer, and to write into the Uart
 
 <pre>
 InputStream* inputStream = getInputStream(&buffer) ;
