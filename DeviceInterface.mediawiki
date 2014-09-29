@@ -1,0 +1,72 @@
+= Introduction =
+
+The Device Interface is a C structure which is used to be able to use a device, either locally (where the hardware is), or remotely (by using a uart, i2c, wireless ...).
+
+This able to use some characters to call a Function.
+
+Ex : Mw2010, will call the Device with the deviceHeader ('M' for Move), and the function with the 'w' header, for 'write'). 20 and 10 are 2 parameters (left and right), which can be passed to the real hardware function to run.
+
+As we use characters, this characters can be either decrypted by a [[DeviceDescriptor]], or by the Framework to send data to the right Card.
+
+= Device Structure =
+
+Here is the internal device structure.
+
+<pre>
+/**
+* Defines the structure used to describe a device.
+*/
+struct Device {
+    /** The interface of the device for a remote caller (without implementation). */
+    DeviceInterface* interface;
+    /** If the device is enabled or not. */
+    // bool enabled;
+    /** Which bus the device use. */
+    int transmitMode;
+    /** The address as char (useful for zigbee for example). */
+    char* addressString;
+    /** The address (only for remote transmitMode). In case of addressString, address contains a checksum of addressString. */
+    int address;
+    /** The real implementation of the device. */
+    DeviceDescriptor* descriptor;
+    /** The device callback function when Slave want to transmit something asynchronously to the master. */
+    deviceHandleCallbackRawDataFunction *deviceHandleCallbackRawData;
+};
+</pre>
+
+= How to Create a Device Interface =
+
+== Creates the files ==
+
+We have to choose a name, like 'pwmMotor' for the Device. In this example, we will replace pwmMotor by XXX to be generic
+
+The files must be under the folder
+
+<pre>/device/xxx/</pre>
+
+* xxxDeviceInterface.h 
+* xxxDeviceInterface.c
+
+== xxxDeviceInterface.h ==
+
+=== Global structure ===
+
+We protect the circular reference of .h by using the classical :
+
+<pre>
+#ifndef XXX_DEVICE_INTERFACE_H
+#define XXX_DEVICE_INTERFACE_H
+
+// List of XXX DEVICE HEADER
+
+// Function to get the specific Device Interface
+
+#endif
+</pre>
+
+=== Define the header interface character as const ===
+
+TODO
+
+=== Define the function to get the specific Device ===
+
