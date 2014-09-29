@@ -119,6 +119,35 @@ As we add getXXXDeviceDescriptor() function in the .h, we had to implement it. T
 
 === Static block ===
 
+a static block in C enabled to execute only one time (at the load of the block code) specific code and define a variable which can not be reused in other include.
+
+<pre>
+static DeviceDescriptor descriptor = {
+    .deviceInit = &deviceXXXInit,
+    .deviceShutDown = &deviceXXXShutdown,
+    .deviceIsOk = &isXXXDeviceOk,
+    .deviceHandleRawData = &deviceXXXHandleRawData,
+};
+</pre>
+
+* deviceInit : Callback for the device specific init function
+* deviceShutdowCallback for the device specific shutdown function
+* deviceIsOk for the device specific shutdown function
+* deviceHandleRawData for the device specific function which handles command strings (deviceHeader / commandHeader / parameters). It MUST be compliant with the [[DeviceInterface]] because if the deviceInterface say that you have 5 parameters and the total length is 14, but the [[DeviceDescriptor]] try to get 15 chars, you will have a bug !! There is a special protection for this in the Framework, but PLEASE be careful !
+
+Example for motor : 
+
+<pre>
+static DeviceDescriptor descriptor = {
+    .deviceInit = &devicePwmMotorInit,
+    .deviceShutDown = &stopMotors,
+    .deviceIsOk = &isPwmMotorDeviceOk,
+    .deviceHandleRawData = &devicePwmMotorHandleRawData,
+};
+</pre>
+
+NB : In this example, we use a direct and compatible function to shutdown the motors (it avoids duplicate code)
+
 === getXXXDeviceDescriptor() ===
 
 <pre>
