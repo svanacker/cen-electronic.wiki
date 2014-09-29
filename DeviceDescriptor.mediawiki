@@ -7,8 +7,132 @@ How to start them ?
 How to stop them ?
 What they do when receiving some chars (which are used to call a remote function) ?
 
+= DeviceDescriptor Internal Structure =
+
+<pre>
+/**
+* Defines the structure used to describe a device.
+*/
+typedef struct DeviceDescriptor {
+    /** A callback on the Function which must be used to initialized the device. */
+    deviceInitFunction *deviceInit;
+	/** A callback on the Function which must be used to shutdown the device. */
+    deviceShutDownFunction *deviceShutDown;
+	/** A callback on the Function which must be used to know if the device is ok (when it's used), can be called at every time, but at least after starting the device. */
+    deviceIsOkFunction *deviceIsOk;
+	/** A callback on the Function to handle the string data which are given (Ex : Mw2010 to Move the both motors). */
+    deviceHandleRawDataFunction *deviceHandleRawData;
+} DeviceDescriptor;
+</pre>
+
 = Create a new DeviceDescriptor =
 
-== Creates the files ==
-
 The files xxxDevice must be created under the subdirectory device/xxx where xxx is the name of the device (Ex : airConditioning)
+
+== XXXDevice.h ==
+
+The structure of a DeviceDescriptor is always the same : 
+
+<pre>
+#ifndef XXX_DEVICE_H
+#define XXX_DEVICE_H
+
+#include "../../device/device.h"
+
+/**
+* Description.
+*/
+DeviceDescriptor* getXXXDeviceDescriptor();
+
+#endif
+</pre>
+where XXX is the name of the device (Upper or Lower Case, see examples)
+
+== XXXDevice.c ==
+
+=== Includes ===
+
+Example 
+
+<pre>
+#include <i2c.h>
+
+#include "XXX.h"
+#include "XXXDevice.h"
+#include "XXXDeviceInterface.h"
+
+#include "../../common/cmd/commonCommand.h"
+
+// Others includes
+
+#include "../../common/io/printWriter.h"
+#include "../../common/io/reader.h"
+#include "../../common/io/stream.h"
+</pre>
+
+== Init Callback ==
+
+<pre>
+void deviceXXXInit(void) {
+    // Place here Hardware Initialization
+}
+</pre>
+
+The idea is that the device will be initialized, and often used some hardware material. In case of motors, the initialization of motors (pwm) enable Pwm, and set it to 0 (no power).
+
+Example 
+
+void devicePwmMotorInit(void) {
+    initPwmForDualHBridge();
+}
+
+== Shutdown Callback ==
+
+<pre>
+void deviceXXXShutDown(void) {
+    // Place here Hardware Shutdown
+}
+</pre>
+
+where XXX is the name of the device
+
+NB : In some cases, the static part called an existing function which corresponds to the shutdown like "stopMotors", and we don't need to define it
+
+== IsOk Callback ==
+
+<pre>
+bool isXXXDeviceOk(void) {
+    // Place code to check if the device is ok, if we can not know, we expect that it's ok and we return "true"
+    return true;
+}
+</pre>
+
+where XXX is the name of the device
+
+== Main Function ==
+
+TODO
+
+== Static & getXXXDeviceDescriptor() Function ==
+
+As we add getXXXDeviceDescriptor() function in the .h, we had to implement it. The system is the same like in [[DeviceInterface]]
+
+=== Static block ===
+
+=== getXXXDeviceDescriptor() ===
+
+<pre>
+DeviceDescriptor* getXXXDeviceDescriptor() {
+    return &descriptor;
+}
+</pre>
+
+where XXX is the name of the device.
+
+Example : 
+
+<pre>
+DeviceDescriptor* getMotorDeviceDescriptor() {
+    return &descriptor;
+}
+</pre>
