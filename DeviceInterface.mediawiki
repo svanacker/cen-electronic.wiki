@@ -239,3 +239,8 @@ DeviceInterface* getMotorDeviceInterface() {
     return &deviceInterface;
 }
 </pre>
+
+= See Also =
+
+* [[device-tutorial]]
+* [[DeviceDescriptor]]
