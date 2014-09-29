@@ -1,10 +1,10 @@
 << [common-io]
 
-== Introduction ==
+= Introduction =
 
 A buffer is used to store an array which can be read and written at the same time
 
-== Defining of new Buffer structure ==
+= Defining of new Buffer structure =
 
 A Buffer requires a struct and an array to allocate memory.
 
@@ -14,12 +14,12 @@ static char myBufferArray[MY_BUFFER_LENGTH];
 static Buffer myBuffer;`
 </pre>
 
-== To initialize the buffer ==
+= To initialize the buffer =
 <pre>
 initBuffer(&myBuffer, &myBufferArray, MY_BUFFER_LENGTH, "TEST", "TEST2");
 </pre>
 
-== See Also ==
+= See Also =
 
 * [[outputStream]]
 * [[inputStream]]
