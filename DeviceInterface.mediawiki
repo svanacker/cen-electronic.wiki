@@ -136,7 +136,7 @@ DeviceInterface* getMotorDeviceInterface();
 
 == xxxDeviceInterface.c ==
 
-=== Usage ===
+=== Includes ===
 
 A least, we have to include this : 
 
@@ -170,6 +170,35 @@ In this section, we will define how we handle the character which can be recogni
 ** To avoid a "if (mode == ...), we can we use the specific function which choose depending of the mode, if we returns the output or the input : return commandLengthValueForMode(mode, 0, 4);
 * fillDeviceArgumentList is a bool to know if we want to fill the parameters name. This mode is useful when the system build the usage help, but not when we communicating with the device. All parameters name must be protected by the if (fillDeviceArgumentList), because it will requires to much CPU for useless information, in normal mode.
 
+If we don't recognized the commandHeader, we must return DEVICE_HEADER_NOT_HANDLED;
+
+This is why at the end of each Function, it's written : 
+
+<pre>
+return DEVICE_HEADER_NOT_HANDLED;
+</pre>
+
+Complete Example : 
+<pre>
+int deviceMotorGetInterface(char header, int mode,
+        bool fillDeviceArgumentList) {
+    if (header == COMMAND_MOVE_MOTOR) {
+        if (fillDeviceArgumentList) {
+            setFunction("runMotor", 2, 0);
+            setArgumentSignedHex2(0, "left");
+            setArgumentSignedHex2(1, "right");
+        }
+        return commandLengthValueForMode(mode, 4, 0);
+    } else if (header == COMMAND_STOP_MOTOR) {
+        if (fillDeviceArgumentList) {
+            setFunctionNoArgumentAndNoResult("stopMotor");
+        }
+        return 0;
+    }
+    return DEVICE_HEADER_NOT_HANDLED;
+}
+</pre>
+
 === static block & getXXXInterface() Function ===
 
 ==== Static Block ====
@@ -179,7 +208,7 @@ a static block in C enabled to execute only one time (at the load of the block c
 <pre>
 static DeviceInterface deviceInterface = {
     .deviceHeader = XXX_HEADER,
-    .deviceGetName = &getXXXMotorDeviceName,
+    .deviceGetName = &getXXXDeviceName,
     .deviceGetInterface = &XXXGetInterface
 };
 </pre>
