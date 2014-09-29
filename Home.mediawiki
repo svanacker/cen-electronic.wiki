@@ -1,8 +1,12 @@
 = Cen-electronic wiki =
 
+= Tutorial =
+
+* [[common-io|Buffer / InputStream / OutputStream Tutorial]]
+* [[device-tutorial|Device Tutorial]]
+
 == Common ==
 === IO ===
-* [[common-io|Buffer / InputStream / OutputStream Tutorial]]
 * [[buffer]]
 * [[outputstream]]
 * [[inputstream]]
