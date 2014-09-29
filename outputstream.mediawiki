@@ -1,0 +1,28 @@
+= Introduction =
+
+= TODO : How to get an OutputStream =
+
+TODO
+
+= Write Into an OutputStream =
+
+OutputStream has several function but one is very important for us
+<pre>
+void writeChar (OutputStream* outputStream, char c);
+</pre>
+
+To append « Hello World », you can do :
+<pre>
+OutputStream* outputStream = getOutputStream(buffer) ;
+outputStream->writeChar(outputStream, ‘H’) ;
+outputStream->writeChar(outputStream, ‘e’) ;
+outputStream->writeChar(outputStream, ‘l’) ;
+…
+</pre>
+
+When we have formatting or complex output (decimal, string), we can use a [[printWriter]]
+
+= See Also =
+
+* [[inputstream]]
+* [[printwriter]]
