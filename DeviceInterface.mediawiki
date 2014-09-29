@@ -157,7 +157,7 @@ Ex : "PWM_MOTOR".
 
 This will be useful for the "usage" function (when you write "Su", for System->usage)
 
-=== int deviceMotorGetInterface(char header, int mode, bool fillDeviceArgumentList) ===
+=== int deviceXXXGetInterface(char header, int mode, bool fillDeviceArgumentList) ===
 
 This is the main function, and the most complex to implement
 
