@@ -1,0 +1,32 @@
+= Introduction =
+
+This page is used to described how we can add a new device (like EEPROM or AIRCONDITIONING)
+
+There are 3 step to build a new device : 
+
+* Create the [[DeviceDescriptor]] .h and .c
+* Create the [[DeviceInterface]]
+* Register the device into the main program
+
+= Wrapping a Hardware Material into a DeviceDescriptor =
+
+The idea is to describe and to store into a C-structure the main characterics of a device : 
+
+* How to init them ?
+* How to start them ?
+* How to stop them ?
+* What they do when receiving some chars (which are used to call a remote function) ?
+
+Detailed Article : [[DeviceDescriptor]]
+
+= Wrapping into the DeviceInterface =
+
+The device interface is used by the system and the "usage" function to give information about what functions are available in the device.
+
+Detailed Article : [[DeviceInterface]]
+
+= Register the device =
+
+TODO
+
+= See Also =
