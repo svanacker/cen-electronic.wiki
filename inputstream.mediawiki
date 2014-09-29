@@ -4,21 +4,13 @@ InputStream are used to have an abstraction of a hardware or a software layer wh
 
 = List of Functions =
 
-2 functions are specially important in inputStream :
+the only functions important in inputStream :
 
 <pre>
 /**
 * Function which is able to get a character from the stream.
 */
 char readChar (InputStream* inputStream);
-</pre>
-
-<pre>
-InputStream* inputStream = getInputStream(&buffer) ;
-while (inputStream->availableData(inputStream)) {
-	char c = inputStream->readChar(inputStream);
-	putc1(c) ; // Sample
-}
 </pre>
 
 = See Also =
