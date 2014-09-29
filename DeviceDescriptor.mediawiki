@@ -109,9 +109,108 @@ bool isXXXDeviceOk(void) {
 
 where XXX is the name of the device
 
-== Main Function ==
+== Main Function deviceXXXHandleRawData ==
 
-TODO
+This signature of this function is : 
+
+<pre>
+void deviceXXXHandleRawData(char header, InputStream* inputStream, OutputStream* outputStream)
+</pre>
+
+where XXX is the name of the device
+
+We don't return anything compared to [[DeviceInterface]]
+
+We test each command header (provided by XXXDeviceInterface.h include)
+
+    if (header == COMMAND_XXX) {
+        // Read XXX Parameters from the inputStream
+
+        // ACK the command
+
+        // Do the Job
+    } else if (header == YYYY) {
+        // Same as for XXXX
+    }
+}
+
+==== Read XXX Parameters from the inputStream ====
+
+We use the special [[Reader]] file to be able to convert Hexadecimal values to many types (Integer, short, float, ...). We must read in the right order 
+
+Exemple : 
+
+If we provide "Mw2010"
+
+<pre>
+signed int left = readSignedHex2(inputStream);
+</pre>
+
+will read the first 2 bytes of the input parameters => 20
+
+<pre>
+signed int right = readSignedHex2(inputStream); => 10
+</pre>
+
+You understand that it's VERY IMPORTANT that [[DeviceInterface]] and DeviceDescriptor are coherent and that you don't read some parameters that are not defined, or even that you don't read some part of the command string.
+
+==== ACK the command ====
+
+If we don't have any output parameters (like when you ask to rotate the motors), you can use the following function : 
+
+<pre>
+ackCommand(outputStream, XXX_HEADER, COMMAND_YYY);
+</pre>
+
+* where XXX is the name of the device
+* where YYY is the name of the specific command that you handle
+
+If you are in if (header == COMMAND_YYY), please use 
+<pre>
+ackCommand(outputStream, XXX_HEADER, COMMAND_YYY);
+</pre>
+
+AND NOT !
+
+ackCommand(outputStream, XXX_HEADER, COMMAND_ZZZ);
+
+If you have some parameters.
+
+TODO : Examples
+
+==== Do The job ====
+
+With all local variables which are set by reading the string parameters, you can use Hardware Function, or Function which are defined OUTSIDE your DeviceDescriptor. It's very important to separate the code which do the Job (like setMotorSpeeds(int left, int right)) in a separate XXX.c file, so that if you don't need the complex system of device, it's not a mandatory to include all Devices / Descriptors files !
+
+Examples 
+
+<pre>
+setMotorSpeeds(left * 2, right * 2);
+</pre>
+
+==== Complete Example ====
+
+<pre>
+setMotorSpeeds(left * 2, right * 2);
+</pre>
+
+Example of Motor
+
+<pre>
+void devicePwmMotorHandleRawData(char header, InputStream* inputStream, OutputStream* outputStream) {
+    if (header == COMMAND_MOVE_MOTOR) {
+        signed int left = readSignedHex2(inputStream);
+        signed int right = readSignedHex2(inputStream);
+        ackCommand(outputStream, MOTOR_DEVICE_HEADER, COMMAND_MOVE_MOTOR);
+
+        setMotorSpeeds(left * 2, right * 2);
+    } else if (header == COMMAND_STOP_MOTOR) {
+        ackCommand(outputStream, MOTOR_DEVICE_HEADER, COMMAND_STOP_MOTOR);
+
+        stopMotors();
+    }
+}
+</pre>
 
 == Static & getXXXDeviceDescriptor() Function ==
 
