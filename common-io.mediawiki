@@ -1,11 +1,11 @@
 = Buffer And InputStream / OutputStream Tutorial =
 
 == Introduction ==
-We will do an small Hello World sample with the example of Buffer
+We will do an small Hello World sample with the example of Buffer, and the use of [[outputstream]] to add some chars and [[inputstream]] to read chars
 
 == Buffer.h ==
 
-* Detailled Article : [[buffer]
+* Detailled Article : [[buffer]]
 
 == Using the outputStream to fill the buffer ==
 
