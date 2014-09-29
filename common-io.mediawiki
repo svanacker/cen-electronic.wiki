@@ -28,7 +28,7 @@ You can access to the output Stream of the buffer by using the following functio
 OutputStream* getOutputStream(Buffer* buffer)
 </pre>
 
-<pre> OutputStream.h</pre>
+== OutputStream.h ==
 
 OutputStream has several function but one is very important for us
 <pre>
@@ -48,7 +48,11 @@ outputStream->writeChar(outputStream, ‘l’) ;
 
 But using it is a little bit difficult especially if you want to write integer, decimal …, that’s why we can use the PrintWriter.h 
 Examples of function :
+
+<pre>
 void appendString(OutputStream* stream, const char* s);
+</pre>
+
 So to use it, we can do :
 
 <pre>
@@ -63,6 +67,7 @@ void appendString(OutputStream* outputStream, const char* s) {
         append(outputStream, *s++);
     }
 }
+</pre>
 
 We see that we do not write directly on a physical object like an UART or an memory object like Buffer, but in the abstraction of outputStream.
 
@@ -142,7 +147,8 @@ while (inputStream->availableData(inputStream)) {
 </pre>
 
 This is interesting, but we can do better using the outputStream of a serial Stream and use IOUtils.h
-IOUtils.h
+
+== IOUtils.h ==
 
 <pre>
 unsigned int copyInputToOutputStream(InputStream* inputStream, OutputStream* outputStream, filterCharFunction* filterChar, int dataCountToCopy)
