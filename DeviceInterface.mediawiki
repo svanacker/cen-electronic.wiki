@@ -57,16 +57,92 @@ We protect the circular reference of .h by using the classical :
 #ifndef XXX_DEVICE_INTERFACE_H
 #define XXX_DEVICE_INTERFACE_H
 
-// List of XXX DEVICE HEADER
+#include "../../device/deviceInterface.h"
+
+// The DEVICE HEADER
+
+// List of XXX COMMAND HEADER
 
 // Function to get the specific Device Interface
 
 #endif
 </pre>
 
+In the new call system for Device, we use 2 characters to call a function and not only one :
+
+* The first character identifies the device (Ex : 'S' for System, 'M' for 'Motor', L for 'LCD' ...)
+* The second character is used to call the right Function (Ex : 'u' for 'usage', w for write to the LCD ...)
+
 === Define the header interface character as const ===
 
-TODO
+<pre>
+#define XXX_DEVICE_HEADER     'X'
+</pre>
+
+where XXX is the name of the device and X for the first character defining the Device
+
+Ex :
+
+<pre>
+/**
+ * Defines the header char used to identify the motor Device.
+ */
+#define MOTOR_DEVICE_HEADER     'm'
+</pre>
+
+=== Define the list of command header ===
+
+Each device interface can call one or more functions.
+
+Each command Header character must be defined like :
+
+<pre>
+#define COMMAND_XXX         'X'
+</pre>
+
+where XXX is a name of the function, and X is the header command name
+
+Ex : 
+
+<pre>
+/**
+* Defines the header to move the motor.
+*/
+#define COMMAND_MOVE_MOTOR         'w'
+
+/**
+* Defines the header to stop the motors.
+*/
+#define COMMAND_STOP_MOTOR         'c'
+</pre>
 
 === Define the function to get the specific Device ===
 
+In this section, we will define how we handle the character which can be recognized by the device.
+
+* header is used for the "command header", like 'w' in 'Mw2010' call
+* mode is used to know if we want some INPUT_PARAMETERS or OUTPUT_PARAMETERS
+** If we receive DEVICE_MODE_OUTPUT, we must return the length of the output parameters. Ex : in Coders Device, we return 17 chars, because we return 8 hexadecimal chars for left value, and 8 hexadecimal chars for right value. We exclude the 'a' for acknowledge, and the name of the device header returns. When we write 'Mw2010', it returns 'aMw', but we returns 0 as no output parameters are returned
+** If we receive DEVICE_MODE_INPUT, we return the length of the input parameters in hexadecimal. Ex : in Motor Device, 'Mw2010' required 4 octets
+** To avoid a "if (mode == ...), we can we use the specific function which choose depending of the mode, if we returns the output or the input : return commandLengthValueForMode(mode, 0, 4);
+* fillDeviceArgumentList is a bool to know if we want to fill the parameters name. This mode is useful when the system build the usage help, but not when we communicating with the device. All parameters name must be protected by the if (fillDeviceArgumentList), because it will requires to much CPU for useless information, in normal mode.
+
+== xxxDeviceInterface.c ==
+
+=== const char* getXXXDeviceName () ===
+
+This Function must be implemented to give a friendly name of your device.
+
+Ex : "PWM_MOTOR".
+
+This will be useful for the "usage" function (when you write "Su", for System->usage)
+
+=== int deviceMotorGetInterface(char header, int mode, bool fillDeviceArgumentList) ===
+
+This is the main function, and the most complex to implement
+
+TODO
+
+=== static block & getXXXInterface() Function ===
+
+TODO
