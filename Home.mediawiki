@@ -11,3 +11,6 @@
 * [[outputstream]]
 * [[inputstream]]
 * [[printwriter]]
+
+=== Timer ===
+* [[Timer]]
