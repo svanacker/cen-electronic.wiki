@@ -1,0 +1,131 @@
+= Log =
+
+== Introduction ==
+
+The idea behind a log system is to be able to add some information to the user at a certain level (error, debug, info), and to be able to send the information to multiples targets (Ex: LCD, File System / Eeprom, Uarts ... without adding some boring code 
+
+== Internal explanation ==
+
+=== Log ===
+
+A logger is essentially an single instance of something who provide 
+
+* A globalLogLevel : if we log with a logLevel finest than the globalLogLevel, it won't be loggued. You must understand that Logging can disturb and slow the process, so in production system, you have to adapt to a log level which do not produce too much logs
+* A writeLogLevel : it's the current level for which you will write. This will automatically change because you access to the outputStream via a method OutputStream* getOutputStreamLogger(int writeLogLevel); which provide the level and erase it internally
+* A LogHandlerList : Each handler is specific to a target and has his own level. For example, you can have a list of 2 handlers
+** The first to output to the Debug Uart with Trace Level
+** The second to output to the LCD, but with only the Error Level, because you want only very important log on the LCD (only 4x20 characters !)
+* an outputStream (to be able to write via a [[PrintWriter]]). You don't have to access to the internal outputStream, you have to use the method getOutputStreamLogger(int writeLogLevel).
+
+<pre>
+typedef struct Logger {
+    /** A level corresponding to the minimal logLevel which must be loggued. */
+    unsigned int globalLogLevel;
+    /** the level that we used to write. */
+    unsigned writeLogLevel;
+    /** the list of handler. */
+    LogHandlerList* logHandlerList;
+    /** The outputStream as an interface to the developper. */
+    OutputStream* outputStream;
+} Logger;
+</pre>
+
+=== LogHandlerList ===
+
+It encapsulates a list of LogHandler and know how to add some LogHandler, count the number of LogHandler, and stores them internally.
+
+=== LogHandler ===
+
+A log contains zero or n LogHandler. Each handler is specific to a target and has his own level. For example, you can have a list of 2 handlers
+* The first to output to the Debug Uart with Trace Level
+* The second to output to the LCD, but with only the Error Level, because you want only very important log on the LCD (only 4x20 characters !)
+
+The internal structure of a logLevel :
+
+* A log Level: it's the minimum level for which you want to trace (Ex : Debug and >= for the UART, or ERROR and >= for the LCD)
+* A handler Name : it's a debug information so that you recognize when you log which logger is written
+* An outputStream : this outputStream is specific to the target. 
+** For the UART, the outputStream will be taken from a UART1 OutputStream. 
+** For the LCD, the outputStream will be taken from a LCD OutputStream
+
+<pre>
+typedef struct {
+    /** A level corresponding to logLevel. */
+    unsigned int logLevel;
+    /** name of handler. */
+    char* handlerName;
+    /** The underlying outputStream. */
+    OutputStream* outputStream;
+} LogHandler;
+</pre>
+
+== Configure Logging ==
+
+=== Declaration ===
+
+You must provide a static definition for all LogHandler:
+
+Example : 
+
+<pre>
+// logs
+static LogHandler debugSerialLogHandler;
+static LogHandler lcdLogHandler;
+</pre>
+
+=== Initialization ===
+
+==== Global Initialization ====
+
+You must initialize the global system of log via the following call :
+
+<pre>
+    // Init the logs
+    initLog(DEBUG);
+</pre>
+
+It means that in no all cases and whatever the handler, you will NOT be able to have Log with a level < DE
+
+The log system must be initialized very early in the program, but if you use for example UART, you had to initialize the Debug UART to have log in UART. 
+A another rule is that in the UART initialization, you can log, but it will probably be lost because the Log System on UART is not initialized.
+
+==== LogHandler Initialize ====
+
+You must use the following function : 
+
+<pre>
+void addLogHandler(LogHandler* logHandler,
+        char* handlerName,
+        OutputStream* outputStream,
+        unsigned int logLevel);
+</pre>
+
+Example : 
+
+<pre>
+    addLogHandler(&debugSerialLogHandler, "UART", &debugOutputStream, DEBUG);
+</pre>
+
+Explanation :
+
+* &debugSerialLogHandler is the pointer on the structure that you define in declaration part
+* "UART" is the name to debug Log Himself, but it can be "DUMMY" if you want, it's not used by the system
+* &debugOutputStream is the pointer on the ouputStream UART that you must initialize before the log System.
+
+		
+== Use Log to your application ==
+
+Example : 
+
+<pre>
+appendString(getOutputStreamLogger(ALWAYS), getPicName());
+</pre>
+
+The first thing is always to use printWriter Function like "appendString".
+* The first argument is an outputStream, and you can obtain an outputStream which will write on every log target (every handler has his own target like LCD or UART)
+* The second argument is a string
+
+So it will write ALWAYS (a level of trace) the name of the Board on all LogHandler. In the previous example, we initialize the log with two targets (Handler)
+* LCD will show : XXX BOARD
+* UART will show : XXX BOARD
+where XXX is the name of the board
