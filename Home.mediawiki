@@ -12,5 +12,8 @@
 * [[inputstream]]
 * [[printwriter]]
 
+=== Log ===
+* [[Log]]
+
 === Timer ===
 * [[Timer]]
