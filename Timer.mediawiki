@@ -1,0 +1,97 @@
+= Timer =
+
+== Introduction ==
+
+This development was made with the following aspect :
+
+* Reduce the hardware dependency to the timer and to provide some useful function
+* Hide the complexity of configuring timer and interrupt
+* Hide the complexity of having different clock on PIC 30F Architecture and PIC 32 Architecture, and to avoid complex timer and clock conversion
+* Not to be limited by the hardware, because we use a "software layer"
+
+The function which are provide
+
+* Add timer
+* Remove timer
+* Start timer
+* Stop timer
+* Configure timer
+
+== Internal explanation ==
+
+=== TimerList ===
+
+It encapsulates the function to add, remove the list of timers. The internal mechanism is very classic by using an array of Timer Struct pointer.
+
+The main function to know is the following : 
+
+<pre>
+/**
+ * Creates a timer and add it to list with a frequency gived by timeDiviser.
+ * @param timer a pointer on the timer Struct
+ * @param timerCode a unique code used to identify timer
+ * @param timerDiviser Ex : if timeDiviser = 100, time frequency is 100 times slower than the main interruption
+ * @param callback the function which must be used by the interruption
+ */
+Timer* addTimer(int timerCode,
+                unsigned long timeDiviser,
+                interruptTimerCallbackFunc* callback);
+</pre>
+
+=== Timer ===
+
+The internal structure of a timer is the following : 
+
+<pre>
+/**
+ * The structure used to manage several Timers.
+ */
+struct Timer {
+    /** The code of the timer (unique in all applications), not necessary equal to index in a timer List . */
+    unsigned char timerCode;
+    /** The diviser timer. */
+    unsigned long timeDiviser;
+    /** The internal counter to divise the timer. */
+    unsigned long timeInternalCounter;
+    /** The value of the timer. */
+    unsigned long time;
+    /** The value of the mark. */
+    unsigned long markTime;
+    /** The function which must be used. */
+    interruptTimerCallbackFunc* callback;
+    /** if the timer is enabled or not. */
+    bool enabled;
+    /** if the timer is locked or not. */
+    volatile bool lock;
+    /** if the timer is in the callback function and is working. */
+    volatile bool working;
+};
+</pre>
+
+* timerCode : it is VERY important that you provide an unique code for the timer. Each timer must be found very easily in the list by his code. You can NOT think that your timer will be the element "i" in the list, because we suppose that each Board can configure the list of timer that it requires. Without code, it's not possible to find a specific timer to stop or start or configure. In the case of MOTOR BOARD, it's very important to be able to access to the code.
+* timeDiviser : it's the maximum value for the internal counter after what we will execute the CallBackFunction for the timer, and reset the internal counter (timeInternalCounter) to 0. TimeDiviser must be set by using frequency parameters like (#define TIME_DIVISER_1_HERTZ                 28800)
+* timeInternalCounter : it's the internal counter which is increment each time the Hardware timer is fired. We use 28800 Hertz for the underlying hardware counter, so if timerDiviser is set to 28800, and the timeInternalCounter reach 28800, it will fire the callback, and reset to 0
+* time : each time the software timer is fired (and the callback), we increment this value. This value is neither reset to 0
+* markTime : when we want some specific function, like to know if we have more than 90 seconds (for Eurobot match for example), it's interesting to set the markTime when we start the match (the markTime will be certainly > 0, because the timer is enabled before we start the robot), and we wait that the timer - markTime >= 90 to stop the robot.
+* callBack: the most important information, because it's a pointer on the function which will be called by software timer. You had to provide a function of type interruptTimerCallbackFunc, which means that it has the same signature as 
+<pre>
+void interruptTimerCallbackFunc(Timer* timer);
+</pre>
+* enabled : if false, the callback will not be fired and time counter will not change
+* lock : we use volatile keyword to avoid synchronism problem. It avoids that we try to modify a value during a callback
+* working : we use volatile keyword to avoid synchronism problem. It is a flag to know if this timer is active or not (calling the callback).
+
+
+== Using Timers ==
+
+=== Initialize global Timer system ===
+
+TODO
+
+=== Add a timer ===
+
+TODO
+
+=== Implement the callback Function ===
+
+TODO
