@@ -1,0 +1,28 @@
+= DriverDataDispatcher =
+
+== Introduction ==
+
+When you work with remote Board, like MOTOR_BOARD from MAIN_BOARD, you will have to use a communication system like UART or I2C. The DriverDataDispatcher is used to be able to call automatically the right Board ...
+
+TODO ...
+
+== Internal Explanation ==
+
+<pre>
+/**
+ * Generalist method to send data from the Driver to the Device
+ * Transmit the data to the device (via local or distant call).
+ * @param requestBuffer the input buffer (device request)
+ * @param responseBuffer the output buffer (device response which can be received locally or via remote 
+ * I2C / UART ...)
+ * @param dataToTransferCount number of bytes which must be sent
+ * @param dataToReceiveCount number of bytes which must be received
+ */
+void transmitDriverData(int transmitMode,
+                        int address,
+                        Buffer* requestBuffer,
+                        Buffer* responseBuffer,
+                        int dataToTransferCount,
+                        int dataToReceiveCount
+                        );
+</pre>
