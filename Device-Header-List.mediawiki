@@ -1,0 +1,12 @@
+Introduction 
+
+This article describe how to fin a free Device Header.
+
+There is a file device/deviceConstants.h with all DEVICE_HEADER constants.
+
+You can use all ascii characters with the following rules
+
+* NO special characters (between 0 and 31)
+* NO hexadecimal characters (between '0' and 'F')
+* characters are case sensitive : 's' and 'S' does not correspond to the same device
+* < to #127 (to avoid signed and unsigned problem)
