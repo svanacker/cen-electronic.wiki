@@ -1,12 +1,15 @@
-Introduction 
+== Introduction ==
 
-This article describe how to fin a free Device Header.
+This article describe how to fin a free Device Header. A device Header is a simple char which appears at the beginning of a command. Like 'mw1020' is the command to write ('w') with value left (10) and right (20) for the motor device ('m')
+
+== Rules ==
 
 There is a file device/deviceConstants.h with all DEVICE_HEADER constants.
 
-You can use all ascii characters with the following rules
+You can use all ascii characters with the following rules :
 
 * NO special characters (between 0 and 31)
+* NO 'a' : reserved for acknowledgment
 * NO hexadecimal characters (between '0' and 'F')
 * characters are case sensitive : 's' and 'S' does not correspond to the same device
-* < to #127 (to avoid signed and unsigned problem)
+* &lt; to #127 (to avoid signed and unsigned problem)
