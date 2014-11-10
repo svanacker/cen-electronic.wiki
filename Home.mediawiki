@@ -18,6 +18,12 @@
 === Timer ===
 * [[Timer]]
 
+== Device ==
+
+* [[device tutorial]]
+* [[DeviceInterface]]
+* [[DeviceDescriptor]]
+
 == Driver ==
 
 === DriverDataDispatcher ===
