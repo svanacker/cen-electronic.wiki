@@ -89,25 +89,25 @@ void interruptTimerCallbackFunc(Timer* timer);
 You need to define the total max amount of timers by reserving some array of timer
 
 Example
-<code>
+<pre>
 #include "../../common/timer/cenTimer.h"
 #include "../../common/timer/timerList.h"
-</code>
+</pre>
 
-<code>static Timer timerListArray[MAIN_BOARD_TIMER_LENGTH];</code>
+<pre>static Timer timerListArray[MAIN_BOARD_TIMER_LENGTH];</pre>
 
-where <code>MAIN_BOARD_TIMER_LENGTH</code> is a constant defined in mainBoard32.h
+where <pre>MAIN_BOARD_TIMER_LENGTH</pre> is a constant defined in mainBoard32.h
 
 At very early stages of the main program, you have too initialize the timerList.
 
-<code>initTimerList(&timerListArray, MAIN_BOARD_TIMER_LENGTH);</code>
+<pre>initTimerList(&timerListArray, MAIN_BOARD_TIMER_LENGTH);</pre>
 
 === Add a timer ===
 
 Exemple:
 
-<code>addTimer(ROBOT_INFRARED_DETECTOR_TIMER_INDEX, TIME_DIVIDER_30_HERTZ, &robotInfraredDetectorCallback, "ROBOT_INFRARED");
-<code>
+<pre>addTimer(ROBOT_INFRARED_DETECTOR_TIMER_INDEX, TIME_DIVIDER_30_HERTZ, &robotInfraredDetectorCallback, "ROBOT_INFRARED");
+</pre>
 
 Where
 
@@ -119,10 +119,10 @@ Where
 === Implement the callback Function ===
 
 Example:
-<code>
+<pre>
 void robotInfraredDetectorCallback(Timer* timer) {
     // We call a function, which must NOT be very long (to avoid to block the main program ...)
     // If it is too long, we have to use flag and too handle this flag in the main Program
     updateInfraredDetector(&(robotInfraredDetector->forwardDetectorGroup));
 }
-</code>
+</pre>
