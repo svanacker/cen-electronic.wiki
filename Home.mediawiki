@@ -1,6 +1,10 @@
 = Cen-electronic wiki =
 
-= Tutorial =
+= Getting Started =
+
+* [[Getting Started]]
+
+= Development Tutorial =
 
 * [[common-io|Buffer / InputStream / OutputStream Tutorial]]
 * [[device-tutorial|Device Tutorial]]
